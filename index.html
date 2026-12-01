@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>10 Closest Restaurants near Belmondo · Wipkingen</title>
+  <style>
+    :root {
+      --bg: #F8F5F0; --surface: #FFFFFF; --surface-soft: #F3EFE8;
+      --ink: #1B2320; --muted: #5C6661; --line: #E5DED3;
+      --wine: #7B283A; --wine-dark: #5E1C2B; --wine-soft: #F9EEF1;
+      --gold: #9E7334; --gold-soft: #FBF4E7;
+      --green: #1B6B45; --green-soft: #E8F5EE;
+      --amber: #8C5311; --amber-soft: #FEF4E5;
+      --red: #9E2426; --red-soft: #FDECEC;
+      --blue: #1D4E7A; --blue-soft: #EAF2FA;
+      --radius: 18px; --shadow: 0 4px 18px rgba(27, 35, 32, 0.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.48; padding-bottom: 92px;
+    }
+    a { color: var(--wine); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(155deg, #212C28 0%, #3A252C 58%, #632232 100%);
+      color: #FFFDF9; padding: calc(env(safe-area-inset-top, 0px) + 28px) 18px 24px;
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+    .hero-kicker {
+      display: inline-block; font-size: 12px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #E7CFA5; font-weight: 600; margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 10px; font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: clamp(24px, 6vw, 34px); line-height: 1.18; font-weight: 700; letter-spacing: -0.01em;
+    }
+    .hero p { margin: 0; font-size: 15px; color: rgba(255, 253, 249, 0.88); max-width: 620px; }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 18px 14px 10px; }
+    .build-banner {
+      border-radius: 14px; padding: 11px 14px; margin-bottom: 14px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--line);
+    }
+    .build-banner.is-live { background: var(--amber-soft); border-color: #F3D9B1; color: var(--amber); }
+    .build-banner.is-done { background: var(--green-soft); border-color: #C7E6D5; color: var(--green); }
+    .build-bar { height: 6px; border-radius: 999px; background: rgba(140, 83, 17, 0.16); margin-top: 8px; overflow: hidden; }
+    .build-fill { height: 100%; border-radius: 999px; background: var(--amber); transition: width 0.3s ease; }
+
+    .section-head { margin: 6px 0 14px; }
+    .section-head h2 { margin: 0 0 4px; font-family: Georgia, "Iowan Old Style", serif; font-size: 24px; line-height: 1.2; }
+    .section-sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .pairing-tip {
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 16px; font-size: 13.5px;
+    }
+    .pairing-tip summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .pairing-tip summary::-webkit-details-marker { display: none; }
+    .pairing-tip ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+    .pairing-tip li { margin: 4px 0; }
+
+    .filters-wrap { margin: 0 -14px 14px; padding: 0 14px; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .chip.active { background: var(--ink); color: #FFF; border-color: var(--ink); }
+
+    .meal-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+    .meal-toggles { display: inline-flex; background: var(--surface-soft); border-radius: 999px; padding: 3px; border: 1px solid var(--line); flex-wrap: wrap; }
+    .meal-btn { border: none; background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .meal-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+    .cards-list { display: flex; flex-direction: column; gap: 18px; }
+    .card {
+      background: var(--surface); border-radius: var(--radius); border: 1px solid var(--line);
+      box-shadow: var(--shadow); overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card.is-picked { border-color: var(--wine); box-shadow: 0 0 0 2px rgba(123, 40, 58, 0.22), var(--shadow); }
+    .card.hidden { display: none; }
+
+    .gallery-wrap { position: relative; background: #1C201F; aspect-ratio: 16 / 10; overflow: hidden; }
+    .gallery-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 24px;
+      background: linear-gradient(145deg, #27322E 0%, #3E2A31 55%, #5C2837 100%);
+      color: #FFFDF9;
+    }
+    .ph-title { font-family: Georgia, "Iowan Old Style", serif; font-size: clamp(20px, 4.5vw, 28px); font-weight: 700; margin-bottom: 6px; }
+    .ph-sub { font-size: 13.5px; color: rgba(255, 253, 249, 0.78); margin-bottom: 12px; max-width: 85%; }
+    .ph-badge {
+      display: inline-block; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24); color: #F7E4C3;
+    }
+
+    .gallery { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .gallery::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; cursor: zoom-in; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gal-top-left { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; pointer-events: none; }
+    .gal-top-right { position: absolute; top: 10px; right: 10px; pointer-events: none; }
+    .rank-pill { background: linear-gradient(135deg, #C79A52, #986B29); color: #FFF; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.28); }
+    .meal-pill { background: rgba(24, 30, 28, 0.82); color: #FFF; font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(6px); }
+    .score-pill { background: rgba(255, 255, 255, 0.93); color: var(--ink); font-weight: 700; font-size: 12px; padding: 4px 9px; border-radius: 999px; }
+    .gal-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px;
+      border-radius: 50%; border: none; background: rgba(20, 24, 23, 0.55); color: #FFF;
+      font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .gal-prev { left: 8px; }
+    .gal-next { right: 8px; }
+    .gal-count { position: absolute; right: 10px; bottom: 10px; background: rgba(20, 24, 23, 0.68); color: #FFF; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; pointer-events: none; }
+    .gal-dots { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 6px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; border: none; padding: 0; background: rgba(255,255,255,0.5); cursor: pointer; }
+    .dot.active { background: #FFF; transform: scale(1.2); }
+
+    .card-body { padding: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .card-body h3 { margin: 0 0 4px; font-family: Georgia, "Iowan Old Style", serif; font-size: 20px; line-height: 1.22; }
+    .accolades { font-size: 13px; font-weight: 600; color: var(--gold); }
+    .meta-right { text-align: right; flex: 0 0 auto; }
+    .rating { display: block; font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .price-tier { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); margin-top: 2px; white-space: nowrap; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+    .cat-tag { font-size: 11.5px; font-weight: 600; color: var(--muted); background: var(--surface-soft); padding: 3px 9px; border-radius: 999px; }
+    .loc-line { font-size: 13px; color: var(--muted); margin: 4px 0 6px; }
+    .cuisine-line { margin: 0 0 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .why-go { margin: 0 0 12px; font-size: 14px; color: #2E3834; }
+
+    .price-box { background: var(--surface-soft); border-radius: 12px; padding: 9px 12px; font-size: 13px; margin-bottom: 10px; display: flex; gap: 8px; align-items: baseline; }
+    .box-k { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); flex: 0 0 64px; }
+    .avail-box { border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; border: 1px solid transparent; }
+    .avail-online { background: var(--green-soft); border-color: #C7E6D5; }
+    .avail-phone { background: var(--amber-soft); border-color: #F3D9B1; }
+    .avail-scarce { background: var(--red-soft); border-color: #F4C4C5; }
+    .avail-walkin { background: var(--surface-soft); border-color: var(--line); }
+    .avail-pending { background: var(--blue-soft); border-color: #C4D9EE; color: var(--blue); }
+    .avail-head { font-size: 13.5px; margin-bottom: 4px; }
+    .avail-hours { color: var(--ink); margin-bottom: 6px; }
+    .avail-note { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+    .slots-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0; }
+    .slots-lbl { font-size: 12px; font-weight: 700; color: var(--green); margin-right: 2px; }
+    .slot-pill { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: #FFF; color: var(--green); border: 1px solid #B5DEC7; }
+    .slot-lunch { color: var(--blue); border-color: #BCD4EA; }
+    .skeleton-bar { font-size: 12.5px; color: var(--muted); background: var(--surface-soft); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; }
+
+    .sec-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .hl-list { list-style: none; margin: 0 0 12px; padding: 0; }
+    .hl-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13.5px; }
+    .hl-list li:last-child { border-bottom: none; }
+    .hl-list .price { font-weight: 700; color: var(--ink); white-space: nowrap; flex: 0 0 auto; }
+
+    details.full-menu { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+    details.full-menu summary { cursor: pointer; padding: 10px 12px; font-size: 13.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; list-style: none; color: var(--ink); }
+    details.full-menu summary::-webkit-details-marker { display: none; }
+    details.full-menu[open] summary .chev { transform: rotate(180deg); }
+    .fm-body { padding: 4px 12px 12px; border-top: 1px solid var(--line); background: #FCFBF8; }
+    .fm-sec h4 { margin: 10px 0 4px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--wine); }
+    .fm-sec ul { list-style: none; margin: 0; padding: 0; }
+    .fm-sec li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 13px; border-bottom: 1px solid #EFEAE1; }
+    .fm-sec li:last-child { border-bottom: none; }
+    .fm-price { font-weight: 600; white-space: nowrap; flex: 0 0 auto; }
+    .caveat { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+
+    .actions { display: flex; flex-direction: column; gap: 8px; }
+    .btn-pick {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: 1.5px solid var(--wine);
+      background: var(--wine); color: #FFF; font-size: 15px; font-weight: 700; cursor: pointer;
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px; transition: transform 0.1s, background 0.15s;
+    }
+    .btn-pick:active { transform: scale(0.985); }
+    .btn-pick .heart { display: none; }
+    .card.is-picked .btn-pick { background: var(--wine-dark); box-shadow: 0 3px 12px rgba(123, 40, 58, 0.3); }
+    .sec-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sec {
+      flex: 1 1 auto; text-align: center; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+    }
+    .btn-sec:hover { background: var(--surface-soft); text-decoration: none; }
+    .btn-book { border-color: #B5DEC7; background: var(--green-soft); color: var(--green); }
+
+    .choice-bar {
+      position: fixed; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      max-width: 736px; margin: 0 auto; background: #1E2724; color: #FFF; border-radius: 16px;
+      padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.28); transform: translateY(140%); transition: transform 0.25s ease; z-index: 60;
+    }
+    .choice-bar.show { transform: translateY(0); }
+    .choice-bar-txt { font-size: 13px; min-width: 0; }
+    .choice-bar-txt small { display: block; color: #E7CFA5; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .choice-bar-txt strong { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+    .choice-bar-btn { flex: 0 0 auto; background: var(--wine); color: #FFF; border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+      transform: translateX(-50%) translateY(16px); background: #1B2320; color: #FFF;
+      padding: 10px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 6px 22px rgba(0,0,0,0.25); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s; z-index: 80; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(12, 16, 15, 0.94); z-index: 90;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 10px; object-fit: contain; }
+    .lb-close {
+      position: absolute; top: calc(env(safe-area-inset-top, 0px) + 14px); right: 16px;
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.16); color: #FFF; font-size: 24px; cursor: pointer;
+    }
+    footer { max-width: 760px; margin: 26px auto 0; padding: 0 16px; text-align: center; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="hero-kicker">Wipkingen · Tuesday, 1 December 2026</span>
+    <h1>Around Belmondo (Wipkingen) — 10 Closest Restaurants 🍽️</h1>
+    <p>Sorted by walking distance from Belmondo (Röschibachplatz). Swipe photos, filter by vibe or open status, and tap ❤️ This one to pick.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="build-banner is-live"><div class="build-txt">⚡ Live staged build: 0/10 restaurants enriched — photos, today&#x27;s hours, menus &amp; booking links are filling in via parallel agents. Refresh in ~1 min.</div><div class="build-bar"><div class="build-fill" style="width:8%"></div></div></div>
+  <section id="restaurants">
+    <div class="section-head">
+      <h2>10 Closest Restaurants</h2>
+      <p class="section-sub">v1 launched fast — parallel agents are filling in real photos, today&#x27;s hours, live booking links, ratings &amp; full menus.</p>
+    </div>
+    <details class="pairing-tip"><summary><span>💡 Quick shortlist by mood</span><span>▾</span></summary><ul><li>Right next door (&lt;2 min): Chez Nous (casual bistro on the square), Café Bar Nordbrücke (neighborhood staple) or NERI (modern Italian &amp; wine).</li><li>Farm-to-table &amp; natural wine: The Artisan (just 2 min away by Nordbrücke).</li><li>Authentic pizza &amp; pasta: DA NOI (Neapolitan sourdough pizza) or Osteria Centrale.</li><li>Spices &amp; Middle Eastern: Taj Palace (Indian) or Restaurant DAMAS (Syrian/Levantine).</li></ul></details>
+    <div class="filters-wrap">
+      <div class="chips" role="tablist"><button type="button" class="chip active" data-cat="__ALL__">All (10)</button><button type="button" class="chip" data-cat="Italian">🍝 Italian &amp; Pizza</button><button type="button" class="chip" data-cat="Bistro &amp; Café">☕ Bistro &amp; Café</button><button type="button" class="chip" data-cat="Modern &amp; Organic">🌿 Modern &amp; Organic</button><button type="button" class="chip" data-cat="Indian &amp; Levantine">🌶️ Indian &amp; Levantine</button><button type="button" class="chip" data-cat="Swiss &amp; Bar">🍷 Swiss &amp; Bar</button></div>
+    </div>
+    <div class="meal-bar">
+      <span id="visibleCount">10 restaurants shown</span>
+      <div class="meal-toggles" role="group">
+        <button type="button" class="meal-btn active" data-meal="all">All</button>
+        <button type="button" class="meal-btn" data-meal="open">🟢 Open today</button>
+        <button type="button" class="meal-btn" data-meal="lunch">☀️ Lunch</button>
+        <button type="button" class="meal-btn" data-meal="dinner">🌙 Dinner</button>
+      </div>
+    </div>
+    <div class="cards-list" id="restoList">
+    <article class="card resto-card" data-rank="1" data-name="Chez Nous (Ladenbistro)" data-cats="Bistro &amp; Café" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">Chez Nous (Ladenbistro)</div><div class="ph-sub">Neighborhood ladenbistro — soups, bagels, cakes &amp; wine</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#1</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 1 min · ~30 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>Chez Nous (Ladenbistro)</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Bistro &amp; Café</span></div>
+        <div class="loc-line">📍 <strong>Röschibachplatz · Wipkingen</strong> · ~30 m (~1 min walk)</div>
+        <p class="cuisine-line">Neighborhood ladenbistro — soups, bagels, cakes &amp; wine</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="Chez Nous (Ladenbistro)">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          <div class="sec-links"><a class="btn-sec" href="https://www.ladencheznous.ch/" target="_blank" rel="noopener noreferrer">Website ↗</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="2" data-name="Café Bar Nordbrücke" data-cats="Swiss &amp; Bar|Bistro &amp; Café" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">Café Bar Nordbrücke</div><div class="ph-sub">Classic Wipkingen Quartierbeiz, daily lunch &amp; bar</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#2</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 1 min · ~70 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>Café Bar Nordbrücke</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Swiss &amp; Bar</span><span class="cat-tag">Bistro &amp; Café</span></div>
+        <div class="loc-line">📍 <strong>Dammstrasse · right by Nordbrücke</strong> · ~70 m (~1 min walk)</div>
+        <p class="cuisine-line">Classic Wipkingen Quartierbeiz, daily lunch &amp; bar</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="Café Bar Nordbrücke">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          <div class="sec-links"><a class="btn-sec" href="https://www.nordbruecke.ch/" target="_blank" rel="noopener noreferrer">Website ↗</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="3" data-name="NERI Cantina &amp; Cucina" data-cats="Italian" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">NERI Cantina &amp; Cucina</div><div class="ph-sub">Contemporary Italian, handmade pasta &amp; curated wine bar</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#3</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 1 min · ~90 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>NERI Cantina &amp; Cucina</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Italian</span></div>
+        <div class="loc-line">📍 <strong>Nordstrasse · corner Röschibachplatz</strong> · ~90 m (~1 min walk)</div>
+        <p class="cuisine-line">Contemporary Italian, handmade pasta &amp; curated wine bar</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="NERI Cantina &amp; Cucina">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          <div class="sec-links"><a class="btn-sec" href="https://neri-cantina.ch/" target="_blank" rel="noopener noreferrer">Website ↗</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="4" data-name="The Artisan – Kitchen &amp; Urban Garden" data-cats="Modern &amp; Organic" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">The Artisan – Kitchen &amp; Urban Garden</div><div class="ph-sub">Farm-to-table organic seasonal kitchen &amp; natural wines</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#4</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 2 min · ~120 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>The Artisan – Kitchen &amp; Urban Garden</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Modern &amp; Organic</span></div>
+        <div class="loc-line">📍 <strong>Nordbrücke · overlooking the tracks garden</strong> · ~120 m (~2 min walk)</div>
+        <p class="cuisine-line">Farm-to-table organic seasonal kitchen &amp; natural wines</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="The Artisan – Kitchen &amp; Urban Garden">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          <div class="sec-links"><a class="btn-sec" href="https://theartisan.ch/" target="_blank" rel="noopener noreferrer">Website ↗</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="5" data-name="Fumo e Fiori" data-cats="Italian" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">Fumo e Fiori</div><div class="ph-sub">Intimate neighborhood Italian eatery &amp; wine spot</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#5</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 2 min · ~170 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>Fumo e Fiori</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Italian</span></div>
+        <div class="loc-line">📍 <strong>Dorfstrasse · Wipkingen</strong> · ~170 m (~2 min walk)</div>
+        <p class="cuisine-line">Intimate neighborhood Italian eatery &amp; wine spot</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="Fumo e Fiori">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="6" data-name="Osteria Centrale" data-cats="Italian" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">Osteria Centrale</div><div class="ph-sub">Neighborhood Italian &amp; Mediterranean osteria</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#6</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 3 min · ~200 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>Osteria Centrale</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Italian</span></div>
+        <div class="loc-line">📍 <strong>Nordstrasse · Wipkingen</strong> · ~200 m (~3 min walk)</div>
+        <p class="cuisine-line">Neighborhood Italian &amp; Mediterranean osteria</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="Osteria Centrale">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="7" data-name="Taj Palace Indian Cuisine" data-cats="Indian &amp; Levantine" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">Taj Palace Indian Cuisine</div><div class="ph-sub">Traditional Indian curries, tandoori &amp; vegetarian plates</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#7</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 3 min · ~260 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>Taj Palace Indian Cuisine</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Indian &amp; Levantine</span></div>
+        <div class="loc-line">📍 <strong>Hönggerstrasse · Wipkingen</strong> · ~260 m (~3 min walk)</div>
+        <p class="cuisine-line">Traditional Indian curries, tandoori &amp; vegetarian plates</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="Taj Palace Indian Cuisine">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="8" data-name="Restaurant DAMAS Wipkingen" data-cats="Indian &amp; Levantine" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">Restaurant DAMAS Wipkingen</div><div class="ph-sub">Syrian &amp; Levantine mezze, grilled plates &amp; specialties</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#8</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 4 min · ~290 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>Restaurant DAMAS Wipkingen</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Indian &amp; Levantine</span></div>
+        <div class="loc-line">📍 <strong>Kyburgstrasse · Wipkingen</strong> · ~290 m (~4 min walk)</div>
+        <p class="cuisine-line">Syrian &amp; Levantine mezze, grilled plates &amp; specialties</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="Restaurant DAMAS Wipkingen">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          <div class="sec-links"><a class="btn-sec" href="https://restaurantdamaswipkingen.ch/" target="_blank" rel="noopener noreferrer">Website ↗</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="9" data-name="DA NOI" data-cats="Italian" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">DA NOI</div><div class="ph-sub">Acclaimed Neapolitan sourdough pizza &amp; fresh pasta</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#9</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 4 min · ~340 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>DA NOI</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Italian</span></div>
+        <div class="loc-line">📍 <strong>Hönggerstrasse · near the Limmat</strong> · ~340 m (~4 min walk)</div>
+        <p class="cuisine-line">Acclaimed Neapolitan sourdough pizza &amp; fresh pasta</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="DA NOI">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          <div class="sec-links"><a class="btn-sec" href="https://www.danoi.ch/" target="_blank" rel="noopener noreferrer">Website ↗</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card resto-card" data-rank="10" data-name="Kafischnaps" data-cats="Swiss &amp; Bar|Bistro &amp; Café" data-meal="unknown" data-open="unknown">
+      <div class="gallery-wrap">
+        <div class="gallery-placeholder"><div class="ph-title">Kafischnaps</div><div class="ph-sub">Beloved neighborhood café-restaurant, seasonal comfort food &amp; bar</div><span class="ph-badge">⏳ Fetching real photos…</span></div>
+        <div class="gal-top-left">
+          <span class="rank-pill">#10</span>
+          <span class="meal-pill meal-unknown">⏳ Checking hours</span>
+        </div>
+        <div class="gal-top-right">
+          <span class="score-pill">🚶 5 min · ~400 m</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-head">
+          <div>
+            <h3>Kafischnaps</h3>
+            
+          </div>
+          <div class="meta-right">
+            
+            
+          </div>
+        </div>
+        <div class="tag-row"><span class="cat-tag">Swiss &amp; Bar</span><span class="cat-tag">Bistro &amp; Café</span></div>
+        <div class="loc-line">📍 <strong>Kornhausstrasse · Wipkingen</strong> · ~400 m (~5 min walk)</div>
+        <p class="cuisine-line">Beloved neighborhood café-restaurant, seasonal comfort food &amp; bar</p>
+        
+        
+        <div class="avail-box avail-pending"><div class="avail-head">⏳ Checking today&#x27;s opening hours &amp; live availability…</div></div>
+        <div class="skeleton-bar">⏳ Fetching menu &amp; prices…</div>
+        
+        
+        <div class="actions">
+          <button type="button" class="btn-pick" data-pick="Kafischnaps">
+            <span class="heart">♡</span> <span class="pick-txt">❤️ This one</span>
+          </button>
+          <div class="sec-links"><a class="btn-sec" href="https://www.kafischnaps.ch/" target="_blank" rel="noopener noreferrer">Website ↗</a></div>
+        </div>
+      </div>
+    </article></div>
+  </section>
+</main>
+
+<footer>Walking distances estimated from Belmondo (Röschibachplatz, Wipkingen). No personal data stored or transmitted.</footer>
+
+<div class="choice-bar" id="choiceBar" role="status" aria-live="polite">
+  <div class="choice-bar-txt">
+    <small>Your pick</small>
+    <strong id="choiceBarName">—</strong>
+  </div>
+  <button type="button" class="choice-bar-btn" id="choiceBarShare">📤 Share</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
+<script>
+(function() {
+  var CFG = {"storageKey": "wipkingen_belmondo_pick_2026", "shareTitle": "Around Belmondo (Wipkingen) — 10 Closest Restaurants 🍽️", "sharePrefix": "My restaurant pick near Belmondo (Wipkingen):", "shownOne": "restaurant shown", "shownMany": "restaurants shown", "pickBtn": "❤️ This one", "pickedBtn": "❤️ Selected — share my pick", "copiedToast": "Pick copied! Paste it in your reply.", "sharedToast": "Pick shared!"};
+  var activeCat = "__ALL__";
+  var activeMeal = "all";
+  var pickedName = "";
+  try { pickedName = localStorage.getItem(CFG.storageKey) || ""; } catch (e) {}
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".resto-card"));
+  var countEl = document.getElementById("visibleCount");
+  var choiceBar = document.getElementById("choiceBar");
+  var choiceBarName = document.getElementById("choiceBarName");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toastEl.classList.remove("show"); }, 3200);
+  }
+
+  function applyFilters() {
+    var shown = 0;
+    cards.forEach(function(card) {
+      var cats = (card.getAttribute("data-cats") || "").split("|");
+      var meal = card.getAttribute("data-meal") || "";
+      var openState = card.getAttribute("data-open") || "unknown";
+      var catOk = (activeCat === "__ALL__") || (cats.indexOf(activeCat) !== -1);
+      var mealOk = (activeMeal === "all") ||
+        (activeMeal === "open" && openState !== "false") ||
+        (activeMeal === "dinner" && (meal === "dinner_only" || meal === "lunch_dinner")) ||
+        (activeMeal === "lunch" && (meal === "lunch_only" || meal === "lunch_dinner"));
+      if (catOk && mealOk) {
+        card.classList.remove("hidden");
+        shown++;
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+    countEl.textContent = shown + " " + (shown === 1 ? CFG.shownOne : CFG.shownMany);
+  }
+
+  document.querySelectorAll(".chip").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".chip").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeCat = btn.getAttribute("data-cat");
+      applyFilters();
+    });
+  });
+
+  document.querySelectorAll(".meal-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".meal-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeMeal = btn.getAttribute("data-meal");
+      applyFilters();
+    });
+  });
+
+  function updatePickUI() {
+    cards.forEach(function(card) {
+      var name = card.getAttribute("data-name");
+      var btn = card.querySelector(".pick-txt");
+      if (name === pickedName) {
+        card.classList.add("is-picked");
+        if (btn) btn.textContent = CFG.pickedBtn;
+      } else {
+        card.classList.remove("is-picked");
+        if (btn) btn.textContent = CFG.pickBtn;
+      }
+    });
+    if (pickedName) {
+      choiceBarName.textContent = pickedName;
+      choiceBar.classList.add("show");
+    } else {
+      choiceBar.classList.remove("show");
+    }
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand("copy"); showToast(CFG.copiedToast); } catch (e) { showToast(text); }
+    document.body.removeChild(ta);
+  }
+
+  function copyFallback(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() { showToast(CFG.copiedToast); }).catch(function() { legacyCopy(text); });
+    } else { legacyCopy(text); }
+  }
+
+  function shareChoice(name) {
+    var msg = CFG.sharePrefix + name;
+    if (navigator.share) {
+      navigator.share({ title: CFG.shareTitle, text: msg }).then(function() {
+        showToast(CFG.sharedToast);
+      }).catch(function(err) {
+        if (!err || err.name !== "AbortError") copyFallback(msg);
+      });
+    } else { copyFallback(msg); }
+  }
+
+  document.querySelectorAll(".btn-pick").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var name = btn.getAttribute("data-pick");
+      pickedName = name;
+      try { localStorage.setItem(CFG.storageKey, name); } catch (e) {}
+      updatePickUI();
+      shareChoice(name);
+    });
+  });
+  document.getElementById("choiceBarShare").addEventListener("click", function() {
+    if (pickedName) shareChoice(pickedName);
+  });
+  updatePickUI();
+
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbClose = document.getElementById("lbClose");
+  function closeLb() { lb.classList.remove("open"); lbImg.src = ""; }
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeLb(); });
+
+  document.querySelectorAll(".gallery-wrap").forEach(function(wrap) {
+    var gal = wrap.querySelector(".gallery");
+    var slides = wrap.querySelectorAll(".slide");
+    var dots = wrap.querySelectorAll(".dot");
+    var count = wrap.querySelector(".gal-count");
+    var prev = wrap.querySelector(".gal-prev");
+    var next = wrap.querySelector(".gal-next");
+    if (!gal || !slides.length) return;
+    function currentIdx() {
+      var w = gal.clientWidth || 1;
+      return Math.max(0, Math.min(slides.length - 1, Math.round(gal.scrollLeft / w)));
+    }
+    function syncDots() {
+      var idx = currentIdx();
+      dots.forEach(function(d, i) { d.classList.toggle("active", i === idx); });
+      if (count) count.textContent = (idx + 1) + " / " + slides.length;
+    }
+    function goTo(idx) {
+      idx = (idx + slides.length) % slides.length;
+      gal.scrollTo({ left: idx * gal.clientWidth, behavior: "smooth" });
+    }
+    gal.addEventListener("scroll", syncDots, { passive: true });
+    if (prev) prev.addEventListener("click", function(e) { e.stopPropagation(); goTo(currentIdx() - 1); });
+    if (next) next.addEventListener("click", function(e) { e.stopPropagation(); goTo(currentIdx() + 1); });
+    dots.forEach(function(d, i) { d.addEventListener("click", function(e) { e.stopPropagation(); goTo(i); }); });
+    slides.forEach(function(s) {
+      s.addEventListener("click", function() {
+        var img = s.querySelector("img");
+        if (img) { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add("open"); }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
